@@ -1,4 +1,4 @@
 # simple dockerfile for testing purposes
 # @see test-docker-image-builder.yml
 # ubi10 contains curl
-FROM registry.access.redhat.com/ubi10:10.3-1796092025@sha256:ac0dfc55048609de3659a310b79205c0252588a85e0e43cf5a39d4a59bee7a40
+FROM registry.access.redhat.com/ubi10:10.3-1796317848@sha256:63cb75cb0df7775e722843be050ed2cbd8dd8871d15dfd759b8c5014a42f62f0
