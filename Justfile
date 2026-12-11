@@ -200,17 +200,21 @@ readme:
     mapfile -t nested_readmes < <(find . -mindepth 2 -maxdepth 2 -type f -name "README.md" -printf '%P\n' | sort)
 
     if [[ "${#nested_readmes[@]}" -gt 0 ]]; then
-      bullets=""
+      table="| Action | Description |"$'\n'"| -------- | ------------- |"$'\n'
       for readme_path in "${nested_readmes[@]}"; do
         item_name="${readme_path%/README.md}"
         item_name="${item_name##*/}"
-        bullets+="- [${item_name}](./${readme_path})"$'\n'
+        description=$(awk '
+          /^# / && !seen_h1 { seen_h1 = 1; next }
+          seen_h1 && NF && !/^[#<!>|]/ && !/^\[!/ && !/^```/ { print; exit }
+        ' "$readme_path" | sed 's/|/\&#124;/g')
+        table+="| [${item_name}](./${readme_path}) | ${description} |"$'\n'
       done
 
       temp_file=$(mktemp --tmpdir readme.XXXXXX.md)
       trap 'rm -f "$temp_file"' EXIT
 
-      awk -v start="$START_MARKER" -v end="$END_MARKER" -v content="$bullets" \
+      awk -v start="$START_MARKER" -v end="$END_MARKER" -v content="$table" \
         "$AWK_UPDATE_SCRIPT" "$ROOT_README" > "$temp_file"
 
       if [[ -s "$temp_file" ]]; then

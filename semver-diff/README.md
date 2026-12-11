@@ -1,7 +1,6 @@
 # semver-diff
 
-Simple action to diff the changes between 2 semantic versions. This takes its inspiration from <https://github.com/fsaintjacques/semver-tool> which
-is a pure bash play on semver tooling.
+Simple action to diff the changes between 2 semantic versions. This takes its inspiration from <https://github.com/fsaintjacques/semver-tool> which is a pure bash play on semver tooling.
 
 ## Why
 
