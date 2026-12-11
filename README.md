@@ -19,14 +19,16 @@ Not because they're that interesting, but I have made a documentation effort so 
 The source of the actions themselves are of course self-documenting :roll_eyes: (and you'll need to refer to them to see all the inputs + outputs).
 
 <!-- README_GENERATOR_START -->
-- [commit-status-and-label](./commit-status-and-label/README.md)
-- [default-updatecli](./default-updatecli/README.md)
-- [dependabot-merge](./dependabot-merge/README.md)
-- [dismiss-dependabot-alerts](./dismiss-dependabot-alerts/README.md)
-- [docker-image-builder](./docker-image-builder/README.md)
-- [pr-or-issue-comment](./pr-or-issue-comment/README.md)
-- [pr-trigger](./pr-trigger/README.md)
-- [repo-dispatch](./repo-dispatch/README.md)
-- [semver-diff](./semver-diff/README.md)
-- [setup-java-gradle](./setup-java-gradle/README.md)
+| Action | Description |
+| -------- | ------------- |
+| [commit-status-and-label](./commit-status-and-label/README.md) | Updates a commit associated with a SHA with a commit status. If there is an associated PR with that commit then add a label to the PR that reflects the commit status |
+| [default-updatecli](./default-updatecli/README.md) | Execute updatecli with default configuration |
+| [dependabot-merge](./dependabot-merge/README.md) | Merge dependabot updates to files that match a filter up to the corresponding update-type |
+| [dismiss-dependabot-alerts](./dismiss-dependabot-alerts/README.md) | Dismiss dependabot alerts based on some configuration |
+| [docker-image-builder](./docker-image-builder/README.md) | Builds a docker image and optionally pushes it to docker.io & ghcr.io if you provide the credentials for those registries. |
+| [pr-or-issue-comment](./pr-or-issue-comment/README.md) | Updates an existing comment or creates a new comment on an issue/pull request. |
+| [pr-trigger](./pr-trigger/README.md) | Create a standardised `pr-trigger` repository dispatch event |
+| [repo-dispatch](./repo-dispatch/README.md) | Generates a repository dispatch event via _peter-evans/repository-dispatch_. |
+| [semver-diff](./semver-diff/README.md) | Simple action to diff the changes between 2 semantic versions. This takes its inspiration from <https://github.com/fsaintjacques/semver-tool> which is a pure bash play on semver tooling. |
+| [setup-java-gradle](./setup-java-gradle/README.md) | Because of the license change here to the gradle caching action: <https://github.com/gradle/actions> |
 <!-- README_GENERATOR_END -->
