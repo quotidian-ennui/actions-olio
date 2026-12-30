@@ -35,6 +35,7 @@ runs:
       with:
         java-version: ${{ inputs.java-version }}
         distribution: ${{ inputs.distribution }}
+        verify-signature: ${{ inputs.distribution == 'temurin' }}
     - name: Dependency Submission Decision
       id: submission
       shell: bash
